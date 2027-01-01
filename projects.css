@@ -1,0 +1,314 @@
+.work-page {
+  padding-block: clamp(3.2rem, 6vw, 6rem) clamp(4rem, 9vw, 8rem);
+}
+
+.work-intro {
+  margin-bottom: clamp(1.8rem, 3.3vw, 3rem);
+}
+
+.work-intro h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 500;
+  letter-spacing: -.06em;
+  line-height: .96;
+}
+
+.work-intro h1 em {
+  color: #d6e2ec;
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -.05em;
+}
+
+.work-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap:clamp(12px,2.5vw,30px);
+  margin-bottom: clamp(1.3rem, 3.2vw, 2.7rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.work-page [hidden] {
+  display: none;
+}
+
+.work-filter button {
+  min-height: 44px;
+  margin-bottom: -1px;
+  padding: .35rem 0 .55rem;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size:clamp(.74rem,3vw,.88rem);
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.work-filter button:hover,
+.work-filter button[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.work-filter button[aria-pressed="true"] {
+  border-color: var(--sky);
+}
+
+.work-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.work-features {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0, 1fr));
+  gap: clamp(1.1rem, 3vw, 2.6rem);
+}
+
+.work-feature a,
+.work-index a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+
+.work-meta {
+  color: var(--muted);
+  font-size: .8rem;
+  line-height: 1.5;
+  margin-bottom: .45rem;
+}
+
+.work-feature-copy {
+  position: relative;
+  padding: 1.15rem 3rem .25rem 0;
+}
+
+.work-feature-copy h2,
+.work-index h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.35rem, 2.5vw, 1.86rem);
+  font-weight: 500;
+  letter-spacing: -.043em;
+  line-height: 1.13;
+  transition: color 180ms ease;
+}
+
+.work-description,
+.work-index-detail {
+  margin: .55rem 0 0;
+  color: var(--muted);
+  font-size: .93rem;
+  line-height: 1.5;
+}
+
+.work-arrow {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  justify-self: end;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--sky);
+  font: 1rem/1 system-ui, sans-serif;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.work-feature-copy .work-arrow {
+  position: absolute;
+  top: 1.16rem;
+  right: 0;
+}
+
+.work-feature a:hover .work-arrow,
+.work-feature a:focus-visible .work-arrow,
+.work-index a:hover .work-arrow,
+.work-index a:focus-visible .work-arrow {
+  border-color: var(--sky);
+  background: var(--sky);
+  color: var(--bg);
+}
+
+.work-index a:hover h2,
+.work-index a:focus-visible h2 {
+  color: var(--sky);
+}
+
+.work-index {
+  border-bottom: 1px solid var(--line);
+}
+
+.work-features:not([hidden]) + .work-index {
+  margin-top: clamp(2.6rem, 6vw, 5.25rem);
+}
+
+.work-index a {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.45rem;
+  border-top: 1px solid var(--line);
+}
+
+.work-index h2 {
+  font-size: clamp(1.16rem, 2.2vw, 1.58rem);
+}
+
+.work-index-detail {
+  margin: 0;
+}
+
+.work-page :is(a, button):focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 4px;
+}
+
+.work-dialog {
+  box-sizing: border-box;
+  width: min(92%, 46rem);
+  max-width: none;
+  max-height: min(88dvh, 68rem);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #ffffff2e;
+  background: #101419;
+  color: var(--ink);
+  color-scheme: dark;
+  overscroll-behavior: contain;
+}
+
+.work-dialog::backdrop {
+  background: #050505d9;
+}
+
+.work-dialog-frame {
+  position: relative;
+  padding: clamp(1.35rem, 5.8vw, 3.25rem);
+  padding-top: clamp(3.65rem, 7vw, 5rem);
+}
+
+.work-close {
+  position: absolute;
+  top: .85rem;
+  right: .85rem;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font: 1.6rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.work-close:hover {
+  border-color: var(--sky);
+  color: var(--sky);
+}
+
+.work-dialog h2 {
+  outline:none;
+  margin: 0;
+  font-size: clamp(2.05rem, 6vw, 3.15rem);
+  font-weight: 500;
+  letter-spacing: -.066em;
+  line-height: 1.01;
+}
+
+.work-dialog h3 {
+  margin: 1.8rem 0 .4rem;
+  color: var(--sky);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.work-dialog p:not(.work-meta, .work-result) {
+  margin: .5rem 0 .95rem;
+  color: #b9c4cd;
+  font-size: .98rem;
+  line-height: 1.7;
+}
+
+.work-dialog p.work-deck {
+  margin: 1rem 0 1.55rem;
+  color: var(--ink);
+  font-size: clamp(1rem, 2.25vw, 1.2rem);
+  line-height: 1.55;
+}
+
+.work-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .1rem .75rem;
+  margin: 1.35rem 0;
+  padding: .7rem 0 .8rem;
+  border-block: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.work-result strong {
+  color: var(--sky);
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+
+.work-actions {display:flex;gap:12px;flex-wrap:wrap;margin:1.3rem 0}
+.work-actions a {min-height:42px;font-size:.87rem;text-align:center}
+.work-dialog video {width:100%;margin-block:1.35rem}
+.work-dialog {border-radius:14px}
+.work-dialog::backdrop {backdrop-filter:blur(10px)}
+
+.work-index a {transition:padding .46s var(--ease)}
+.work-index a:is(:hover,:focus-visible) {padding-left:10px}
+.work-index .work-arrow {grid-column:3}
+@media (min-width: 801px) {
+  .work-feature:nth-child(even of :not([hidden])) {margin-top:min(5.4vw,78px)}
+}
+@media (max-width: 700px) {
+  .work-features {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.05rem;
+  }
+
+  .work-index a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .4rem .8rem;
+  }
+
+  .work-index-detail {
+    grid-column: 1;
+    font-size: .85rem;
+  }
+
+  .work-index .work-arrow {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-page :is(button, .work-cover, .work-arrow, h2) {
+    transition: none;
+  }
+}
+
+.work-dialog-frame p {overflow-wrap:anywhere}

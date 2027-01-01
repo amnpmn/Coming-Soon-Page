@@ -1,0 +1,96 @@
+/* The compact finance view keeps the plain rows. */
+.firm {display:none}
+html:not([data-view=finance]) .roles {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2vw,32px)
+}
+html:not([data-view=finance]) .roles .role {
+  --accent:#a6d5ff;--panel:#192c43;--stroke:#89b4dd50;
+  --pad:clamp(22px,2.7vw,40px);display:flex;flex-direction:column;gap:0;
+  padding:0;isolation:isolate;border:1px solid var(--stroke);border-radius:14px;
+  background:linear-gradient(160deg,var(--panel),#101319 55%,#0d1014);
+  box-shadow:inset 0 1px #ffffff0b,0 22px 60px #0003;
+  transition:border-color .55s,box-shadow .55s;align-self:start
+}
+html:not([data-view=finance]) .roles .bank {--accent:#ffaca4;--panel:#371921;--stroke:#ff827e4a}
+html:not([data-view=finance]) .roles .role:is(:hover,:focus-within) {border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
+.roles .company {isolation:isolate}
+html:not([data-view=finance]) .roles .company {
+  position:relative;top:auto;overflow:hidden;align-self:stretch;border-radius:13px 13px 0 0;
+  padding:var(--pad) var(--pad) 25px
+}
+.roles .company:before {
+  content:"";position:absolute;z-index:-1;inset:0;
+  background:radial-gradient(ellipse at 87% 11%,var(--panel),transparent 70%);
+  opacity:.95
+}
+.roles .company:after {
+  content:"";position:absolute;z-index:-1;inset:0;
+  mask-image:linear-gradient(123deg,transparent 32%,#000 94%),linear-gradient(#000 23%, transparent 100%);
+  mask-composite:intersect;transition:transform 1.6s var(--ease),opacity .8s;
+  background:url(assets/ridge.svg) 120% 22% / 85% auto no-repeat;opacity:.76
+}
+.roles .bank .company:after {background:url(assets/meridians.svg) 118% 36% / 61% auto no-repeat}
+.roles .role:is(:hover,:focus-within) .company:after {transform:scale(1.075) translateX(-2%);opacity:1}
+.roles .bank:is(:hover,:focus-within) .company:after {transform:rotate(-7deg) scale(1.06)}
+html:not([data-view=finance]) .roles .firm {display:block;width:52px;height:54px;object-fit:contain;object-position:left center;margin:0 0 30px}
+html:not([data-view=finance]) .roles .bank .firm {filter:drop-shadow(0 2px 14px #f0353938)}
+html:not([data-view=finance]) .roles h3 {font-size:clamp(25px,2.6vw,38px);letter-spacing:-.045em}
+html:not([data-view=finance]) .roles .company p {display:inline-block;margin:10px 12px 0 0;color:var(--accent);font-size:15px}
+html:not([data-view=finance]) .roles .role-copy {padding:0 var(--pad) 12px}
+html:not([data-view=finance]) .roles .role-copy>p {font-size:clamp(16px,1.21vw,18px);line-height:1.62;min-height:4.86em}
+html:not([data-view=finance]) .roles .outcomes {padding:25px 0;margin:23px 0 0;border-top:1px solid var(--line);gap:12px}
+html:not([data-view=finance]) .roles .outcomes dt {color:var(--accent);font-size:clamp(30px,2.9vw,44px)}
+html:not([data-view=finance]) .roles .outcomes dd {text-wrap:balance;font-size:clamp(13px,1vw,14px);margin:8px 0 0;color:#c4cbd3;max-width:22ch}
+
+[data-view=finance] .roles .company:before,[data-view=finance] .roles .company:after {display:none}
+@media(max-width:980px){
+ html:not([data-view=finance]) .roles {grid-template-columns:1fr;gap:28px}
+ html:not([data-view=finance]) .roles .role-copy>p {min-height:0}
+ .roles .company:after {background-size:70% auto;background-position:115% 12%}
+ .roles .bank .company:after {background-size:52% auto;background-position:108% 42%}
+}
+@media(max-width:550px){
+ html:not([data-view=finance]) .roles .role {--pad:19px}
+ html:not([data-view=finance]) .roles .company p {display:block;margin-bottom:2px}
+ html:not([data-view=finance]) .roles .firm {width:42px;height:46px;margin-bottom:22px}
+ .roles .company:after {background-size:96%;background-position:200% 10%}
+ .roles .bank .company:after {background-size:65%;background-position:126% 32%}
+ html:not([data-view=finance]) .roles .outcomes {gap:9px}
+ html:not([data-view=finance]) .roles .outcomes dd {overflow-wrap:anywhere}
+}
+
+
+.outcomes dt {display:flex;align-items:center;gap:10px}
+.outcomes dt small {margin-left:-.12em;align-self:baseline;line-height:1.7}
+.outcomes svg {width:1.06em;height:1.06em;flex:none}
+.outcomes .hand {transform-origin:24px 26px}
+.outcomes .trend {stroke-dasharray:1}
+.roles .outcomes>div+div {padding-left:clamp(16px,2vw,30px);border-left:1px solid var(--line)}
+.roles summary {transition:color .35s}
+.roles summary svg {box-sizing:content-box;flex:none;color:var(--accent,var(--sky));padding:6px;border-radius:50%;border:1px solid var(--stroke,var(--line));transition:transform .45s var(--ease),background-color .3s}
+.roles summary:is(:hover,:focus-visible) {color:var(--accent,var(--sky))}
+.roles summary:is(:hover,:focus-visible) svg {background:#ffffff0d}
+.roles details[open] summary svg {transform:rotate(180deg)}
+.role-notes {padding:0 0 1rem}
+.role-notes p {font-size:15px;text-wrap:pretty}
+.role-notes strong {color:var(--ink);font-weight:500}
+.role-notes p+p {margin-top:.9rem}
+.role-name {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[data-view=finance] .roles .outcomes dt svg {display:none}
+[data-view=finance] .outcomes dd {max-width:24ch}
+@media(max-width:550px){
+ .roles .outcomes>div+div {padding-left:12px}
+ .roles summary {gap:8px;font-size:14px}
+ .outcomes dt {gap:8px}
+ .outcomes dt small {margin-left:-.23em}
+}
+@media(prefers-reduced-motion:no-preference){
+ @supports (interpolate-size:allow-keywords) {
+   .roles details {interpolate-size:allow-keywords}
+   .roles details::details-content {height:0;overflow:clip;transition:height .45s var(--ease),content-visibility .45s allow-discrete}
+   .roles details[open]::details-content {height:auto}
+ }
+}
+
+
+.roles details:not([open]) .less-role,.roles details[open] .more-role {display:none}
