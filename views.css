@@ -1,0 +1,73 @@
+.ap-nav {gap:clamp(18px,2.1vw,30px)}
+.ap-nav nav {margin:0 auto 0 clamp(14px,3.7vw,65px);gap:clamp(19px,2.35vw,36px)}
+.ap-nav nav a {font-size:14px;font-weight:500;letter-spacing:-.02em}
+.ap-nav nav .lab-nav {font-family:var(--brand-font);white-space:nowrap}
+
+.mode-switch {display:inline-flex;align-items:center;gap:9px;font:500 13px/1.2 var(--sans);letter-spacing:-.01em;white-space:nowrap;color:#ccd2dc;min-height:44px;transition:color .3s}
+.mode-switch span {position:relative;flex:none;width:34px;height:20px;border-radius:20px;background:#252b33;box-shadow:inset 0 0 0 1px #ffffff24;transition:background .24s,box-shadow .3s}
+.mode-switch span::after {content:"";position:absolute;inset:3px auto 3px 3px;width:14px;background:#e0e6ed;border-radius:10px;box-shadow:0 1px 4px #0007;transition:transform .25s var(--ease),background .2s}
+.mode-switch[aria-checked=true] span {background:#79bcef}
+.mode-switch[aria-checked=true] span::after {transform:translateX(14px);background:#fff}
+.mode-switch:is(:hover,:focus-visible){color:white}
+.mode-switch:is(:hover,:focus-visible) span {box-shadow:inset 0 0 0 1px #cee1f477,0 0 10px #7ab8ff15}
+.mode-switch:active span::after{scale:1.06 .92}
+.resume-cta,.ap-nav .resume-cta,.resume-sheet .resume-cta {
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;
+ background:#edf1f5;border-radius:6px;min-height:38px;padding:0 15px;font:500 13px/1.2 var(--sans);letter-spacing:-.012em;
+ color:#101319;white-space:nowrap;transition:background-color .3s,box-shadow .35s
+}
+.resume-cta:is(:hover,:focus-visible) {transform:none;background:#fff;box-shadow:0 0 0 3px #ffffff19;color:#101319}
+.resume-cta .action-icon {color:inherit;order:-1}
+.resume-cta:is(:hover,:focus-visible) .action-icon {transform:translateY(-1px) rotate(-7deg)}
+
+#site-header {width:min(100%,calc(100vw - var(--rail,0px)))}
+.ap-nav .view-picker {display:flex;flex:none}
+[data-page=finance] .view-picker {margin-left:auto}
+.ap-nav>.resume-cta {flex:none;margin-left:0}
+.ap-nav>.resume-cta:not(:has(svg))::before {content:"";width:16px;height:16px}
+@media(prefers-reduced-motion:no-preference) {
+ #site-header.mode-leave :is(.ap-logo,nav,.ap-menu) {animation:nav-mist .21s ease-in forwards;pointer-events:none}
+ #site-header.mode-enter :is(.ap-logo,nav,.ap-menu) {animation:nav-mist .23s ease-in reverse both}
+ @keyframes nav-mist {
+  from {opacity:1;filter:blur(0);translate:0 0}
+  to {opacity:0;filter:blur(5px);translate:0 -3px}
+ }
+}
+.ap-foot-links .foot-resume,.bio .bio-resume,.channels [data-resume] {gap:7px}
+.bio .bio-resume svg {width:16px;height:16px}
+.resume-sheet {background:radial-gradient(ellipse at 50% 0,#27465c69,transparent 60%),#101216;border:1px solid #adcce540;text-align:center}
+.resume-sheet .letter {display:grid;place-items:center;color:var(--sky);background:radial-gradient(closest-side,#8dbbdd20,transparent)}
+.resume-sheet .letter svg {display:block;width:94px;height:auto}
+.resume-sheet h2 {font:500 34px/1.12 var(--sans);letter-spacing:-.04em;margin:18px 0 12px}
+.resume-sheet p {max-width:35ch;margin:auto;line-height:1.55;text-wrap:balance}
+.resume-sheet .resume-cta {font-size:15px;min-height:48px;width:100%;margin-top:24px}
+.resume-sheet .ap-address {margin-top:18px;padding-top:16px;justify-content:center;gap:8px 16px}
+.resume-sheet .ap-address button {color:var(--sky);min-height:32px}
+.resume-sheet[open] .letter-page {animation:unseal .8s var(--ease) both}
+@keyframes unseal {from{transform:translateY(14px)}to{transform:translateY(-6px)}}
+
+@media(max-width:1060px){
+ .ap-nav {width:94%;gap:17px}
+ .ap-nav nav {margin:0 auto 0 1.1vw;gap:17px}
+ .ap-nav nav a {font-size:13px}
+ .ap-nav .resume-cta {font-size:12px;padding-inline:12px}
+}
+@media(max-width:860px){
+ .ap-nav {gap:12px}
+ .ap-nav nav {margin:0 auto;gap:13px}
+ .ap-nav nav a,.mode-switch {font-size:12px}
+ .ap-nav .resume-cta {gap:7px;padding-inline:9px}
+}
+@media(max-width:780px) and (min-width:731px){.ap-nav{gap:9px}.ap-nav nav{gap:10px}.mode-switch{gap:6px}.ap-nav .resume-cta{padding-inline:8px}}
+@media(max-width:730px){
+ .ap-nav {width:88%}
+ .ap-nav nav {margin:0}
+ .ap-nav nav a {font-size:20px}
+ .ap-nav .view-picker {margin-left:auto}
+ .ap-nav>.resume-cta {position:relative;width:38px;padding:0;min-height:38px}
+ .ap-nav>.resume-cta .action-icon {width:18px;height:18px}
+ .ap-nav>.resume-cta span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .ap-nav>.ap-menu,[data-page=finance] .ap-nav::after {flex:0 0 38px}
+ [data-page=finance] .ap-nav::after {content:""}
+ .ap-nav nav.open {gap:0}
+}

@@ -1,0 +1,197 @@
+/* Crimson, backlit PRAXIS wordmark and optical caustics. */
+body[data-page=praxis],.home-praxis {font-family:var(--brand-font)}
+.praxis-page {overflow-x:clip}
+.studio {isolation:isolate;position:relative;display:grid;place-items:center;text-align:center;min-height:clamp(480px,65svh,790px);padding:clamp(52px,5vw,80px) 0}
+.optics,.optics:after {position:absolute;inset:0;pointer-events:none}
+.optics {z-index:-1;overflow:hidden;mask-image:linear-gradient(transparent,#000 16%,#000 74%,transparent);background:radial-gradient(ellipse at 55% 54%,#49090e,#1b0306 44%,#070506 78%)}
+.optics:after {content:"";background:radial-gradient(ellipse at 50% 57%,#0c0204dc,transparent 56%),linear-gradient(90deg,#08000277,transparent 40%,#0c010448)}
+.prism {position:absolute;inset:-35% auto -39% -15%;width:76%;transform-origin:40% 55%;
+ background:linear-gradient(96deg,transparent 21%,#9e071737 36%,#b50f218f 43%,#ff525eb8 44%,#f1374828 44.22%,transparent 46%,#950d1a66 53%,#fa243ba8 54%,#b0061856 54.2%,transparent 68%);
+ transform:skewX(-23deg);animation:refraction 16s ease-in-out infinite alternate}
+.prism:nth-child(2) {left:43%;animation-duration:19s;animation-delay:-11s;animation-direction:alternate-reverse;background:linear-gradient(96deg,transparent 29%,#930a153d 46%,#ce1826a1 49.9%,#ff9595cf 50%,#c9061849 50.3%,#a9061e36 59%,#ff46529e 61%,transparent 61.1%)}
+.glint {position:absolute;inset:-15% -20%;background:radial-gradient(ellipse 26% 26% at 30% 53%,#cd0c1f7a,transparent),radial-gradient(ellipse 19% 28% at 75% 62%,#c209208f,transparent);animation:light-drift 10s ease-in-out infinite alternate}
+@keyframes refraction {from{transform:skewX(-30deg) translate3d(-7%,0,0) scaleX(.92)} to{transform:skewX(-14deg) translate3d(9%,0,0) scaleX(1.12)}}
+@keyframes light-drift {from{transform:translate(-6%,-12%);opacity:.55}to{transform:translate(5%,8%);opacity:1}}
+.mast p,.praxis-text p {font-size:clamp(17px,1.55vw,22px);letter-spacing:-.02em;color:#e0d8d9;max-width:49ch;text-wrap:balance;line-height:1.55}
+.mast p {margin:30px auto}
+.shelf,.film-controls,.studio-profile,.studio-socials,.studio-socials a {display:flex;align-items:center}
+.studio-profile {justify-content:center;gap:24px;margin:30px auto 0;width:fit-content}
+.studio-avatar {display:block;position:relative;flex:none;width:clamp(94px,8.5vw,112px);padding:2px;background:linear-gradient(145deg,#ffe8e6,#f95e6426 55%,#c52036);transition:transform .55s var(--ease)}
+.studio-avatar,.studio-avatar img {clip-path:polygon(15% 0,100% 0,100% 85%,85% 100%,0 100%,0 15%)}
+.studio-avatar img {width:100%;height:auto}
+.studio-avatar:is(:hover,:focus-visible) {transform:scale(1.055)}
+.studio-details {text-align:left}
+.studio-email {font-size:clamp(20px,1.8vw,27px);letter-spacing:-.035em;line-height:1.3}
+.studio-email span {color:#ff8586;font-size:.74em}
+.studio-socials {gap:22px;margin:4px 0 -7px}
+.studio-socials a {font-size:15px;letter-spacing:-.015em;gap:7px;color:#f6e7e8;min-height:40px}
+.studio-socials svg {width:19px;height:19px;color:#ff727c}
+.studio-profile a:hover {color:#fff;text-shadow:0 0 11px #ff696baa}
+.shelf span {color:#ffc9c8}
+.library {position:relative;isolation:isolate;padding:clamp(52px,5vw,84px) 0 clamp(76px,10vw,152px)}
+.library:before {content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 46% 60% at 37% 57%,#b408172e,transparent),radial-gradient(ellipse 32% 42% at 73% 66%,#93081829,transparent);animation:light-drift 11s ease-in-out infinite alternate-reverse}
+.shelf {justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:38px}
+.shelf h2,.praxis-text h2 {font:500 clamp(40px,4.55vw,70px)/1.1 var(--brand-font);letter-spacing:-.058em}
+[data-films] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:50px 3.5%}
+.film-link {display:block;min-width:0}
+.still {position:relative;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#390910,#100608);border-radius:2px;box-shadow:0 12px 40px #02000055;isolation:isolate}
+.still:after {content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff30;pointer-events:none}
+.still img,.still video {width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.still video {object-fit:contain;background:#050304}
+.still img.auto-poster {object-fit:cover}
+.play,.runtime {position:absolute;bottom:14px;display:grid;place-items:center;background:#080405df;border-radius:2px}
+.runtime {right:14px;padding:3px 9px;font:500 13px/1.45 var(--brand-font);font-variant-numeric:tabular-nums}
+.play {left:14px;width:42px;height:42px;border:1px solid #ffffff66;transition:background .45s}
+.play:before {content:"";border-left:12px solid white;border-block:7px solid transparent;margin-left:2px}
+.film-link:is(:hover,:focus-visible) img {transform:scale(1.045)}
+.film-link:is(:hover,:focus-visible) .play {background:#b10718}
+.film-link h3 {font-size:clamp(19px,1.72vw,27px);letter-spacing:-.033em;line-height:1.25;margin-top:19px;text-wrap:pretty}
+.home-praxis {position:relative;isolation:isolate;overflow:clip}
+.praxis-grid {border-block:1px solid var(--line);display:grid;grid-template-columns:1fr 1.07fr;align-items:center;gap:8%;padding-block:clamp(64px,7vw,110px)}
+.praxis-text h2 {margin:0 0 24px}
+.praxis-text p {font-size:clamp(17px,1.35vw,20px);max-width:40ch;text-wrap:pretty}
+.spotlight {min-width:0;position:relative}
+.spotlight h3 {font-size:clamp(17px,1.4vw,20px);min-height:2.6em;margin-right:155px}
+.film-controls {position:absolute;right:0;bottom:6px;gap:11px;font-size:13px;font-variant-numeric:tabular-nums}
+.film-controls[hidden]{display:none}
+.film-controls {gap:5px;color:#cebfc0}
+.film-controls button {width:44px;height:44px;display:grid;place-items:center;color:#f6ecec;transition:color .25s}
+.film-controls button svg {width:27px;transition:transform .3s var(--ease)}
+.film-controls button:is(:hover,:focus-visible) {color:var(--sky)}
+.film-controls button:first-child:hover svg {transform:translateX(-4px)}
+.film-controls button:last-child:hover svg {transform:translateX(4px)}
+.film-controls [data-count] {font-size:12px;white-space:nowrap;letter-spacing:.05em}
+@media(max-width:980px){
+ .film-controls {position:static;margin-top:16px}
+ .spotlight h3 {margin-right:0}
+ .praxis-grid {gap:5%}
+}
+@media(max-width:740px){
+ .praxis-grid,[data-films] {grid-template-columns:minmax(0,1fr);gap:42px}
+ .studio {min-height:445px;padding:54px 0 46px}
+
+ .prism {width:110%;left:-43%}
+ .studio-profile {gap:16px}
+ .shelf h2 {font-size:37px}
+ .shelf {margin-bottom:25px}
+ .spotlight h3 {min-height:auto}
+ .studio-avatar {width:88px}
+ .studio-socials {gap:14px}
+ .studio-socials a {gap:5px;font-size:14px}
+ .studio-socials svg {width:16px;height:16px}
+}
+
+@media(prefers-reduced-motion:no-preference){
+
+  .prism:before {content:"";position:absolute;inset:0;background:linear-gradient(96deg,transparent 43.5%,#ffacb0 43.96%,#ffeded 44.02%,transparent 44.24%);mask-image:radial-gradient(ellipse 43% 12% at 50% 50%,black,transparent);mask-size:100% 200%;animation:glimmer 9s cubic-bezier(.55,.05,.45,.95) infinite}
+  .prism:nth-child(2):before {background:linear-gradient(96deg,transparent 49.7%,#fff 50%,transparent 50.3%);animation-delay:-2s;animation-duration:11s;animation-direction:reverse}
+}
+@keyframes glimmer {0%,12% {mask-position:0 105%;opacity:0}38%,62%{opacity:.93}85%,100%{mask-position:0 -5%;opacity:0}}
+
+@media(max-width:389px){.studio-profile {flex-direction:column;gap:12px}.studio-details{text-align:center}.studio-socials {justify-content:center}}
+
+/* The cuts in the wordmark follow the angle of the refracted light. */
+.mast {position:relative}
+.mast h1 {width:min(76%,950px);margin:auto;color:white}
+.wordmark {display:block;width:100%;overflow:visible;filter:drop-shadow(0 0 17px #ff343b70)}
+.charge .blade {visibility:hidden}
+.charge {stroke:#ffdfdf50;stroke-width:.7}
+.studio {overflow:clip}
+.mast:before {content:"";pointer-events:none;position:absolute;top:-65%;left:50%;height:205%;width:6px;background:white;transform:skew(-29deg);box-shadow:0 0 45px 18px #ff304c99,0 0 6px white;opacity:0}
+[data-page=praxis] .shelf h2 {font-weight:600;letter-spacing:-.055em}
+[data-page=praxis] .studio-profile {gap:22px}
+[data-page=praxis] .button,[data-page=praxis] .resume-cta {border-radius:2px}
+[data-page=praxis] .studio {padding:clamp(68px,7vw,115px) 0}
+[data-page=praxis] .mast p {font-size:clamp(16px,1.4vw,21px);max-width:55ch;line-height:1.5;margin:clamp(26px,3vw,42px) auto}
+[data-page=praxis] .play {clip-path:polygon(18% 0,100% 0,100% 82%,82% 100%,0 100%,0 18%);border:none}
+@media(max-width:740px){.mast h1{width:95%}}
+@media(prefers-reduced-motion:no-preference) {
+ .wordmark .blade {animation:assemble 1.23s cubic-bezier(.16,.77,.19,1) both}
+ .blade.left {--dx:-50px;--dy:155px}
+ .blade.middle {--dx:110px;--dy:-189px;animation-delay:.08s}
+ .blade.right {--dx:50px;--dy:-155px;animation-delay:.14s}
+ .wordmark .assembled {animation:finish-mark 1.15s steps(1,end) backwards}
+ @keyframes finish-mark {from{opacity:0}to{opacity:1}}
+ .wordmark {animation:ignite 1.55s ease-out both,voltage 7.8s 1.55s linear infinite}
+ .mast:before {animation:cut-light 1.24s .18s cubic-bezier(.32,.04,.35,1) both}
+ .mast p,.mast .studio-profile {animation:rise-copy .96s .64s var(--ease) backwards}
+ .mast .studio-profile {animation-delay:.8s}
+ .optics {animation:open-light 1.65s var(--ease) backwards}
+}
+@keyframes assemble {
+ from {visibility:visible;transform:translate(var(--dx),var(--dy));opacity:0}
+ 24% {opacity:.6}
+ 78% {visibility:visible;transform:translate(0,0);opacity:1}
+ 100% {visibility:hidden}
+}
+@keyframes ignite {
+ 0% {color:#38090d;filter:blur(6px)}
+ 42% {color:#a87a7f;filter:blur(0)}
+ 64% {color:#fff;filter:drop-shadow(0 0 22px #ff7979af)}
+ 73% {color:#d4b0af;filter:none}
+ 100% {color:white;filter:drop-shadow(0 0 17px #ff343b70)}
+}
+@keyframes voltage {
+ 0%,21%,23%,23.7%,27%,71%,73%,74%,77%,100% {color:white;filter:drop-shadow(0 0 16px #ff4c5582)}
+ 21.4%,22.6%,24%,26%,71.4%,72.5%,74.5%,76% {color:#7c5054;filter:drop-shadow(0 2px 1px #090203)}
+ 52% {color:#fffafa;filter:drop-shadow(0 0 5px #ff9d9d78)}
+}
+@keyframes open-light {from{transform:scale(1.6,1.2);opacity:.1}}
+@keyframes cut-light {0%{opacity:0;transform:translateX(-56vw) skew(-29deg) scaleX(.1)}45%{opacity:.84}100%{opacity:0;transform:translateX(56vw) skew(-29deg) scaleX(.3)}}
+@keyframes rise-copy {from{opacity:0;transform:translateY(20px);clip-path:inset(0 0 85%)}to{clip-path:inset(-20%)}}
+
+/* A channel preview keeps the full library a deliberate click away. */
+
+ body[data-page=praxis] {--bg:#060405;--sky:#ff898d;--line:#ffb0b326;--ink:#fffafb}
+ [data-page=praxis] .ap-nav nav a::after {background:#ff454c}
+ .home-praxis {--sky:#ff898d;background:radial-gradient(ellipse 51% 59% at 78% 52%,#62081154,transparent),linear-gradient(var(--bg),#0b0608 46%,var(--bg))}
+ .home-praxis .neon-sign {--tube:#ff555a;color:var(--tube);--live:0 0 2px #ff8a8752,0 0 10px #fb313b80,0 0 33px #e4001b94}
+ .home-praxis .film-wave path {stroke:#ff5764}
+ .home-praxis .film-wave path:nth-child(9n+1) {stroke:#ffd7d8}
+ .home-praxis .preview-intro .watch-label svg {color:#ff6871}
+
+.home-praxis .praxis-grid {gap:7%;padding-block:clamp(48px,6vw,86px)}
+.home-praxis .praxis-text p {color:#d9cfd1}
+
+.spotlight [hidden] {display:none!important}
+.preview-intro {width:100%;display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.7;border-radius:10px;border:1px solid #fa76763a;background:radial-gradient(ellipse at 44% 53%,#28355f,#10192e 60%,#0b111d)}
+.film-wave {position:absolute;inset:-16% -4% 2%;transition:scale .85s var(--ease)}
+.film-wave svg {width:100%;height:100%}
+.preview-intro:is(:focus-visible,:hover) .film-wave {scale:1.09}
+.watch-label {position:absolute;left:0;bottom:0;right:0;display:flex;align-items:center;gap:10px;padding:12% 6% 5%;font-size:15px;color:#fff;background:linear-gradient(transparent,#0d0204dd);letter-spacing:-.015em}
+.stop-preview {position:absolute;top:10px;right:10px;display:grid;place-items:center;width:39px;height:39px;background:#090204cc;border:1px solid #ffffff4a;font-size:21px;border-radius:4px}
+.home-praxis .still {border-radius:8px}
+@media(max-width:740px){.home-praxis .praxis-grid{gap:30px}}
+
+
+
+.home-praxis .preview-intro {background:radial-gradient(ellipse at 52% 116%,#b51424,#420911 50%,#0c0507 90%)}
+.watch-label {font-size:clamp(13px,1.24vw,17px);font-weight:500;transition:padding-left .5s var(--ease)}
+.preview-intro:is(:hover,:focus-visible) .watch-label {padding-left:8%}
+.film-link .still .play {background:linear-gradient(135deg,#fff,#ffb8b8);color:#270206;border:0;border-radius:0;clip-path:polygon(24% 0,100% 0,100% 76%,76% 100%,0 100%,0 24%);transition:scale .45s var(--ease),translate .45s var(--ease)}
+.film-link .play:before {border-left-color:currentColor}
+.film-link .play:after {content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffffb0,transparent 70%);transform:translateX(-120%);transition:transform .65s var(--ease)}
+.film-link:is(:hover,:focus-visible) .play {scale:1.08;translate:3px -3px}
+.film-link:is(:hover,:focus-visible) .play:after {transform:translateX(120%)}
+.film-controls button,.stop-preview,.studio-socials a {transition:color .35s,translate .35s var(--ease)}
+:is(.film-controls button,.stop-preview,.studio-socials a):is(:hover,:focus-visible){translate:0 -3px;color:#ff8586}
+
+
+
+/* Two moving cuts echo the angled blades in the channel wordmark. */
+.home-praxis .button.lab-cta {
+ --corner:10px;position:relative;isolation:isolate;overflow:hidden;margin-top:26px;gap:13px;
+ background:linear-gradient(117deg,#ff666f,#a61826 48%,#66101a 74%,#f04751);
+ padding:0 20px 0 11px;min-height:52px;color:white;font:500 15px/1 var(--brand-font);letter-spacing:-.025em;
+ border:0;border-radius:0;translate:none;transform:none;
+ clip-path:polygon(var(--corner) 0,100% 0,100% calc(100% - var(--corner)),calc(100% - var(--corner)) 100%,0 100%,0 var(--corner))
+}
+.lab-cta::before,.lab-cta::after {content:"";position:absolute;inset:1px;z-index:-1;clip-path:inherit}
+.lab-cta::before {background:linear-gradient(108deg,#410a11,#1d0509 65%,#560812);transition:opacity .45s var(--ease)}
+.lab-cta::after {background:linear-gradient(116deg,transparent 40%,#ffb9bf4a 49%,transparent 54%);transform:translateX(-95%);transition:transform .8s var(--ease)}
+.home-praxis .lab-cta img {clip-path:polygon(20% 0,100% 0,100% 80%,80% 100%,0 100%,0 20%)}
+.home-praxis .lab-cta .cuts {width:9px;height:16px;border-inline:3px solid #ff5c66;transform:skew(-24deg);margin-left:16px;transition:transform .45s var(--ease),border-color .3s}
+.lab-cta:is(:hover,:focus-visible)::before {opacity:.36}
+.lab-cta:is(:hover,:focus-visible)::after {transform:translateX(95%)}
+.home-praxis .lab-cta:is(:hover,:focus-visible) .cuts {border-color:white;transform:translateX(4px) skew(-24deg)}
+.lab-cta:focus-visible {box-shadow:inset 0 0 0 3px #fff}

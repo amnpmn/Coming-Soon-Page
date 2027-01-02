@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 200" fill="none" stroke="#efca85" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="arch">
+      <path d="M0 22V6a5 5 0 0 1 10 0v16z" fill="#1b1918"/>
+      <path d="M5 3v18M1 10h8" stroke-width=".8"/>
+    </g>
+    <g id="bay">
+      <path d="M0 0h38v88H0z" fill="#28221e"/>
+      <path d="M0 0h38M0 4h38M0 40h38M0 43h38M0 78h38M3 5v73M35 5v73" opacity=".62"/>
+      <use href="#arch" x="7" y="11"/><use href="#arch" x="21" y="11"/>
+      <use href="#arch" x="7" y="50"/><use href="#arch" x="21" y="50"/>
+    </g>
+    <g id="wing">
+      <path d="M0 135l46-30h147v96H0z" fill="#28221e"/>
+      <path d="M0 135h180M31 118h142M21 124h152M12 130h161" opacity=".55"/>
+      <path d="M55 105V92h8v13M53 92h12M130 105V89h8v16M128 89h12"/>
+      <use href="#bay" x="9" y="135"/><use href="#bay" x="47" y="135"/><use href="#bay" x="85" y="135"/><use href="#bay" x="123" y="135"/>
+      <path d="M81 201v-75l32-38 32 38v75z" fill="#302820"/>
+      <path d="M77 127l36-43 36 43M86 127l27-31 27 31M113 83V74M87 132h52M87 136h52M88 169h50"/>
+      <circle cx="113" cy="117" r="6"/><path d="M107 117h12m-6-6v12"/>
+      <use href="#arch" x="94" y="142"/><use href="#arch" x="108" y="142"/><use href="#arch" x="122" y="142"/>
+      <path d="M96 201v-10a17 17 0 0 1 34 0v10M102 201v-10a11 11 0 0 1 22 0v10"/>
+    </g>
+    <g id="turret">
+      <path d="M0 199V64l6-15 6 15v135z" fill="#30291e"/>
+      <path d="M-2 64h16M-1 69h14M-1 105h14M-1 110h14M-1 145h14M-1 149h14M6 49v-8M6 76v22M6 118v20M6 157v35"/>
+    </g>
+  </defs>
+  <g opacity=".85"><use href="#wing"/><use href="#wing" transform="translate(440) scale(-1 1)"/></g>
+  <path d="M176 200V68l44-34 44 34v132" fill="#28231f"/>
+  <path d="M173 67l47-37 47 37M177 69h86M180 74h80M220 30V9m0 2 22 6-22 5M199 66l21-28 21 28M220 39v26"/>
+  <use href="#turret" x="171"/><use href="#turret" x="257"/>
+  <g stroke-width="1.5">
+    <use href="#arch" x="194" y="80"/><use href="#arch" x="208" y="80"/><use href="#arch" x="222" y="80"/><use href="#arch" x="236" y="80"/>
+    <path d="M183 108h74M183 112h74M183 142h74M183 146h74M190 200v-18a30 30 0 0 1 60 0v18M196 200v-18a24 24 0 0 1 48 0v18M202 200v-18a18 18 0 0 1 36 0v18"/>
+    <circle cx="220" cy="127" r="10"/><circle cx="220" cy="127" r="7"/>
+    <path d="M220 117v20m-10-10h20m-17-7 14 14m-14 0 14-14M189 117v20m5-20v20m5-20v20m42-20v20m5-20v20m5-20v20" stroke-width="1"/>
+  </g>
+</svg>

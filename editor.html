@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Text editor | Ariaman.ca</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% 0,#132031,transparent 42rem),#090b0e;color:#f3f5f8;font:16px/1.55 Arial,sans-serif;color-scheme:dark;min-height:100vh}
+main{max-width:980px;margin:auto;padding:clamp(20px,5vw,65px) 5vw 70px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #36414c;padding-bottom:20px}
+header span{font:italic 24px Georgia,serif;color:#f5d18c}
+a{color:#b8daf3}
+h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.05em;margin:32px 0 0;font-weight:400}
+p{color:#b7c2cf;margin:4px 0 24px;max-width:68ch;text-wrap:pretty}
+label{display:block;margin:0 0 20px;font-size:14px;color:#cae4f9}
+select,textarea,input,button{display:block;border:1px solid #36414c;border-radius:7px;background:#101720;font:16px/1.55 Arial,sans-serif;color:#fff;width:100%;padding:12px 15px;margin-top:6px}
+textarea{resize:vertical;min-height:112px;field-sizing:content}
+button{cursor:pointer;width:auto;margin:0;white-space:nowrap}
+#save{background:#f4ce85;color:#21180b;font-weight:600}
+button:hover{filter:brightness(1.15)}
+:focus-visible{outline:2px solid #86cbff;outline-offset:3px}
+#fields{border-top:1px solid #36414c;padding-top:26px}
+footer{position:sticky;bottom:0;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:16px 0;background:#090b0efc;border-top:1px solid #36414c}
+output{flex:1;min-width:160px;font-size:14px;color:#b9d8ed}
+@media(max-width:640px){output{flex-basis:100%}button{font-size:14px;padding:11px}}
+</style>
+<script defer src="content.js"></script>
+<script defer src="catalog.js"></script>
+<script defer src="awards.js"></script>
+<script defer src="videos.js"></script>
+<script defer src="editor.js"></script>
+</head>
+<body>
+<main>
+<header><span>Ariaman.ca</span><a href="index.html" target="_blank" rel="noopener">Open portfolio</a></header>
+<h1>Edit site text</h1>
+<p>Choose a section and edit the wording. Keep short labels close to their original length. Download your changes, replace <strong>content.js</strong> beside this editor, then refresh the portfolio and editor. Publishing is separate.</p>
+<label>Page or section<select id="section"></select></label>
+<div id="fields"></div>
+<footer>
+<output id="status" aria-live="polite">Loading content…</output>
+<button id="reset" type="button">Undo section</button>
+<button id="save" type="button" disabled>Download content.js</button>
+</footer>
+</main>
+</body>
+</html>
